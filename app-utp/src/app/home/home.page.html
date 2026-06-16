@@ -16,7 +16,7 @@
       <ion-input [(ngModel)]="correo" placeholder="Ejemplo: ana@utp.edu.pe"></ion-input>
     </ion-item>
 
-    
+
 
     <ion-item>
       <ion-label position="stacked">Tipo de aplicación</ion-label>
@@ -28,6 +28,9 @@
     </ion-item>
     <ion-button expand="block" color="danger" class="boton-principal" (click)="validarRegistro()">Validar
       registro</ion-button>
+    <ion-button expand="block" color="danger" (click)="irADetalle()">
+      Continuar al detalle
+    </ion-button>
     <ion-button expand="block" fill="outline" color="medium" (click)="limpiar()">Limpiar</ion-button>
     <ion-card *ngIf="mensaje" [class.card-ok]="registroValido" [class.card-error]="!registroValido">
       <ion-card-content>{{ mensaje }}</ion-card-content>

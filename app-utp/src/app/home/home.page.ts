@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -7,12 +8,14 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
-nombre: string = '';
+  //agregue esta linea
+  constructor(private router: Router) {}
+  
+  nombre: string = '';
   correo: string = '';
   tipoApp: string = '';
   mensaje: string = '';
   registroValido: boolean = false;
-  constructor() { }
 
   validarRegistro() {
     const correoValido =
@@ -39,6 +42,13 @@ nombre: string = '';
     this.tipoApp = '';
     this.mensaje = '';
     this.registroValido = false;
+  }
+
+  //agregue esta funcion
+  irADetalle() {
+    this.router.navigate(['/detalle'], {
+      queryParams: { tipo: this.tipoApp }
+    });
   }
 
 }
